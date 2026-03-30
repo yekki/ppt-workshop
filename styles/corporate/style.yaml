@@ -1,0 +1,11 @@
+name: corporate
+display_name: 商务专业
+description: |
+  蓝白主色调，干净利落的排版。
+  简洁的图标和图表风格，专业商务感。
+  适合商务汇报、季度总结、投资人演示。
+tags:
+  - 商务
+  - 蓝白
+  - 专业
+sample: sample.png

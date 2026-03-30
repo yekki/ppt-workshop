@@ -1,0 +1,16 @@
+styles:
+  - name: elegant
+    path: styles/elegant/
+    display_name: 优雅简约
+  - name: tech-dark
+    path: styles/tech-dark/
+    display_name: 科技暗黑
+  - name: corporate
+    path: styles/corporate/
+    display_name: 商务专业
+  - name: creative
+    path: styles/creative/
+    display_name: 创意拼贴
+  - name: minimal
+    path: styles/minimal/
+    display_name: 极简黑白

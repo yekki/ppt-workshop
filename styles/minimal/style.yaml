@@ -1,0 +1,11 @@
+name: minimal
+display_name: 极简黑白
+description: |
+  极简主义，黑白灰为主，高对比度。
+  大面积留白，重点突出的构图。
+  适合通用演讲、学术汇报、个人分享。
+tags:
+  - 极简
+  - 黑白
+  - 高对比
+sample: sample.png
