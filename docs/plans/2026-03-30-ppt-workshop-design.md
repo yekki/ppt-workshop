@@ -29,13 +29,14 @@ ppt_workshop/
 │   └── ...
 ├── scripts/                     # 生成脚本
 │   └── build-pptx.js
-├── skills/                      # Claude Code Skill 文件
-│   ├── ppt-init.md
-│   ├── ppt-outline.md
-│   ├── ppt-image.md
-│   ├── ppt-content.md
-│   ├── ppt-build.md
-│   └── ppt-style.md
+├── .cursor/
+│   └── skills/                  # Cursor Agent Skills（每技能一目录 + SKILL.md）
+│       ├── ppt-init/
+│       ├── ppt-outline/
+│       ├── ppt-image/
+│       ├── ppt-content/
+│       ├── ppt-build/
+│       └── ppt-style/
 ├── rules/                       # Cursor Rules 文件
 │   └── ppt-workshop.mdc
 └── projects/                    # 各 PPT 项目
@@ -260,8 +261,8 @@ styles:
 
 ## 双平台兼容
 
-- **Claude Code**：`skills/` 目录下的 Skill 文件 + `AGENTS.md` 行为规范
-- **Cursor**：`rules/ppt-workshop.mdc` Rules 文件，内容与 Skill 对应
+- **Cursor**：`.cursor/skills/<name>/SKILL.md`（Agent Skills 标准布局）+ `rules/ppt-workshop.mdc`
+- **Claude Code**：同一套 `SKILL.md` 可直接作为技能说明使用，工作流以 `AGENTS.md` 为准
 
 ## 核心约束
 

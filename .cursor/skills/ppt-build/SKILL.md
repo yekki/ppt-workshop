@@ -1,7 +1,6 @@
 ---
 name: ppt-build
-description: 从 content.md 生成 PPTX 文件
-trigger: /ppt-build
+description: 从 content.md 生成 PPTX 文件。在用户使用 /ppt-build、需要运行 build-pptx.js 导出演示文稿时应用。
 ---
 
 # /ppt-build — 生成 PPTX

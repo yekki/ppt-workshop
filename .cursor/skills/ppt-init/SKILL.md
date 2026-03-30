@@ -1,7 +1,6 @@
 ---
 name: ppt-init
-description: 新建 PPT 项目，创建目录结构并选择风格
-trigger: /ppt-init
+description: 新建 PPT 项目（目录+README+选风格）。在用户使用 /ppt-init、需要初始化 PPT 项目或创建 projects/ 下新项目时应用。
 ---
 
 # /ppt-init — 新建 PPT 项目

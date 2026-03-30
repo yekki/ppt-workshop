@@ -1,7 +1,6 @@
 ---
 name: ppt-image
-description: 用 AI 原生绘图能力为 PPT 页面生成图片
-trigger: /ppt-image
+description: 用 AI 原生绘图能力为 PPT 页面生成图片。在用户使用 /ppt-image、需要为 outline 页面配图或更新 images/v{n} 时应用。
 ---
 
 # /ppt-image — 生成 PPT 图片

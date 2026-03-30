@@ -1,7 +1,6 @@
 ---
 name: ppt-outline
-description: 为 PPT 项目生成大纲 outline.md
-trigger: /ppt-outline
+description: 为 PPT 项目生成大纲 outline.md。在用户使用 /ppt-outline、需要撰写或更新 docs/outline.md 时应用。
 ---
 
 # /ppt-outline — 生成 PPT 大纲

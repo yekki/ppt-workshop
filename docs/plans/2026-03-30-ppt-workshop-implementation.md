@@ -4,7 +4,7 @@
 
 **Goal:** 构建一套让 AI 助手（Claude Code / Cursor）高效制作 PPT 的完整工具链。
 
-**Architecture:** 项目由三层组成：模板层（templates/）定义 .md 格式规范；风格层（styles/）管理视觉风格库；工具层（scripts/ + skills/）提供生成脚本和 AI Skill。用户通过 Skill 驱动 7 步工作流，最终由 build-pptx.js 将 content.md 转换为 PPTX。
+**Architecture:** 项目由三层组成：模板层（templates/）定义 .md 格式规范；风格层（styles/）管理视觉风格库；工具层（scripts/ + .cursor/skills/）提供生成脚本和 Cursor Agent Skills。用户通过 Skill 驱动 7 步工作流，最终由 build-pptx.js 将 content.md 转换为 PPTX。
 
 **Tech Stack:** Node.js, pptxgenjs, YAML（风格配置），Markdown（内容格式）
 
@@ -26,7 +26,7 @@ Run: `cd /Users/gniu/VibeCoding/ppt_workshop && git init`
 **Step 2: 创建目录结构**
 
 ```bash
-mkdir -p templates styles scripts skills rules projects docs
+mkdir -p templates styles scripts .cursor/skills rules projects docs
 ```
 
 **Step 3: 创建 package.json**
@@ -67,7 +67,7 @@ Run: `touch projects/.gitkeep`
 **Step 7: Commit**
 
 ```bash
-git add package.json package-lock.json .gitignore projects/.gitkeep templates/ styles/ scripts/ skills/ rules/ docs/
+git add package.json package-lock.json .gitignore projects/.gitkeep templates/ styles/ scripts/ .cursor/skills/ rules/ docs/
 git commit -m "chore: init project scaffolding"
 ```
 
@@ -574,7 +574,7 @@ git commit -m "feat: implement PPTX generation with pptxgenjs"
 ### Task 8: Skill — ppt-init
 
 **Files:**
-- Create: `skills/ppt-init.md`
+- Create: `.cursor/skills/ppt-init/SKILL.md`
 
 **Step 1: 编写 ppt-init Skill**
 
@@ -599,7 +599,7 @@ Skill 内容要点：
 **Step 3: Commit**
 
 ```bash
-git add skills/ppt-init.md
+git add .cursor/skills/ppt-init/SKILL.md
 git commit -m "feat: add ppt-init skill for creating new PPT projects"
 ```
 
@@ -608,7 +608,7 @@ git commit -m "feat: add ppt-init skill for creating new PPT projects"
 ### Task 9: Skill — ppt-outline
 
 **Files:**
-- Create: `skills/ppt-outline.md`
+- Create: `.cursor/skills/ppt-outline/SKILL.md`
 
 **Step 1: 编写 ppt-outline Skill**
 
@@ -625,7 +625,7 @@ git commit -m "feat: add ppt-init skill for creating new PPT projects"
 **Step 2: Commit**
 
 ```bash
-git add skills/ppt-outline.md
+git add .cursor/skills/ppt-outline/SKILL.md
 git commit -m "feat: add ppt-outline skill for generating slide outlines"
 ```
 
@@ -634,7 +634,7 @@ git commit -m "feat: add ppt-outline skill for generating slide outlines"
 ### Task 10: Skill — ppt-image
 
 **Files:**
-- Create: `skills/ppt-image.md`
+- Create: `.cursor/skills/ppt-image/SKILL.md`
 
 **Step 1: 编写 ppt-image Skill**
 
@@ -656,7 +656,7 @@ git commit -m "feat: add ppt-outline skill for generating slide outlines"
 **Step 2: Commit**
 
 ```bash
-git add skills/ppt-image.md
+git add .cursor/skills/ppt-image/SKILL.md
 git commit -m "feat: add ppt-image skill for AI-native image generation"
 ```
 
@@ -665,7 +665,7 @@ git commit -m "feat: add ppt-image skill for AI-native image generation"
 ### Task 11: Skill — ppt-content
 
 **Files:**
-- Create: `skills/ppt-content.md`
+- Create: `.cursor/skills/ppt-content/SKILL.md`
 
 **Step 1: 编写 ppt-content Skill**
 
@@ -684,7 +684,7 @@ git commit -m "feat: add ppt-image skill for AI-native image generation"
 **Step 2: Commit**
 
 ```bash
-git add skills/ppt-content.md
+git add .cursor/skills/ppt-content/SKILL.md
 git commit -m "feat: add ppt-content skill for generating full content with notes"
 ```
 
@@ -693,7 +693,7 @@ git commit -m "feat: add ppt-content skill for generating full content with note
 ### Task 12: Skill — ppt-build
 
 **Files:**
-- Create: `skills/ppt-build.md`
+- Create: `.cursor/skills/ppt-build/SKILL.md`
 
 **Step 1: 编写 ppt-build Skill**
 
@@ -711,7 +711,7 @@ git commit -m "feat: add ppt-content skill for generating full content with note
 **Step 2: Commit**
 
 ```bash
-git add skills/ppt-build.md
+git add .cursor/skills/ppt-build/SKILL.md
 git commit -m "feat: add ppt-build skill for PPTX generation"
 ```
 
@@ -720,7 +720,7 @@ git commit -m "feat: add ppt-build skill for PPTX generation"
 ### Task 13: Skill — ppt-style
 
 **Files:**
-- Create: `skills/ppt-style.md`
+- Create: `.cursor/skills/ppt-style/SKILL.md`
 
 **Step 1: 编写 ppt-style Skill**
 
@@ -735,7 +735,7 @@ git commit -m "feat: add ppt-build skill for PPTX generation"
 **Step 2: Commit**
 
 ```bash
-git add skills/ppt-style.md
+git add .cursor/skills/ppt-style/SKILL.md
 git commit -m "feat: add ppt-style skill for managing style library"
 ```
 

@@ -11,6 +11,14 @@
 3. 操作前必须确认当前目标 PPT 项目（在 `projects/` 下）
 4. Skill 启动时若未明确目标项目，提示用户选择或创建
 
+## Skill 文件位置（Cursor 与 Claude Code）
+
+- **正文唯一来源**：`.cursor/skills/<name>/SKILL.md`（符合 Cursor 项目 Skill 约定）。
+- **Claude Code**：只认项目下的 [`.claude/skills/`](https://code.claude.com/docs/en/skills.md)。本仓库用符号链接 `.claude/skills` → `.cursor/skills`，两套工具共用同一目录，无需复制两份。
+- **调用**：Claude Code 中 `SKILL.md` 里 `name` 字段会映射为斜杠命令（如 `ppt-init` → `/ppt-init`）；也可在相关任务时由模型按 `description` 自动选用。
+
+若克隆仓库后 Claude 看不到技能，确认 `.claude/skills` 仍是符号链接且未被当成普通目录覆盖；Windows 需开启 git 符号链接支持（`core.symlinks`）。
+
 ## 可用 Skill
 
 | Skill | 触发方式 | 作用 |
@@ -53,7 +61,8 @@ ppt_workshop/
 ├── templates/       # .md 模板
 ├── styles/          # 风格库（描述+样图）
 ├── scripts/         # 生成脚本（build-pptx.js）
-├── skills/          # Claude Code Skill 文件
+├── .cursor/skills/  # Agent Skills（每技能一目录 + SKILL.md；唯一正文）
+├── .claude/skills/  # → 链接到 .cursor/skills，供 Claude Code 发现
 ├── rules/           # Cursor Rules 文件
 └── projects/        # 各 PPT 项目
     └── {name}/

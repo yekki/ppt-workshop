@@ -74,6 +74,10 @@ npm install
 - **YAML** — 风格配置
 - **Markdown** — 内容格式
 
+## Cursor 与 Claude Code 中的 Skill
+
+技能定义在 `.cursor/skills/*/SKILL.md`。Claude Code 从 `.claude/skills/` 加载项目技能，本仓库中该路径为指向 `.cursor/skills` 的**符号链接**，因此两处编辑器共用一套技能。在 Claude Code 里可用 `/ppt-init` 等命令直接调用（与 `name` 字段一致）。
+
 ## 目录结构
 
 ```
@@ -81,7 +85,8 @@ ppt_workshop/
 ├── templates/       # .md 模板（outline, content, project-readme）
 ├── styles/          # 风格库（描述+样图）
 ├── scripts/         # build-pptx.js 生成脚本
-├── skills/          # Claude Code Skill 文件
+├── .cursor/skills/  # Agent Skills（唯一副本）
+├── .claude/skills/  # 符号链接 → .cursor/skills（Claude Code）
 ├── rules/           # Cursor Rules 文件
 ├── projects/        # 各 PPT 项目
 ├── tests/           # 测试 fixtures

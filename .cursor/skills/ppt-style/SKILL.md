@@ -1,7 +1,6 @@
 ---
 name: ppt-style
-description: 管理 PPT 风格库（浏览、新增、编辑、预览）
-trigger: /ppt-style
+description: 管理 PPT 风格库（浏览、新增、编辑、预览）。在用户使用 /ppt-style、编辑 styles/ 或 styles.yaml 时应用。
 ---
 
 # /ppt-style — 管理风格库

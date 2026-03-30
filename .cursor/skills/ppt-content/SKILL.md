@@ -1,7 +1,6 @@
 ---
 name: ppt-content
-description: 生成完整的 content.md（带图片引用和讲解词）
-trigger: /ppt-content
+description: 生成完整的 content.md（带图片引用和讲解词）。在用户使用 /ppt-content、需要组装 docs/content.md 时应用。
 ---
 
 # /ppt-content — 生成完整内容
