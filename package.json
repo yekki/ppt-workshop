@@ -1,0 +1,13 @@
+{
+  "name": "ppt-workshop",
+  "version": "1.0.0",
+  "description": "AI-driven PPT workshop toolkit",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build-pptx.js",
+    "test": "node scripts/build-pptx.js --help"
+  },
+  "dependencies": {
+    "pptxgenjs": "^3.12.0"
+  }
+}
