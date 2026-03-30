@@ -1,0 +1,80 @@
+---
+description: PPT Workshop 项目规范 — AI 驱动的 PPT 制作工具链
+globs: ["**/*"]
+---
+
+# PPT Workshop — Cursor 规则
+
+## 项目概述
+
+本项目用于通过 AI 助手制作 PPT。提供模板、风格库和生成脚本的完整工具链。
+
+## 核心约束
+
+1. **生成图片时，必须使用 AI 原生绘图能力，禁止调用任何程序/脚本/API 生图**
+2. 所有 `.md` 文件必须遵循 `templates/` 下的模板格式
+3. 操作前必须确认当前目标 PPT 项目（在 `projects/` 下）
+
+## 工作流
+
+1. 创建项目 → 在 `projects/` 下新建目录，选择风格，填写 README
+2. 对焦业务逻辑 → 明确 PPT 核心叙事线
+3. 生成大纲 → 按 `templates/outline.md` 格式写入 `docs/outline.md`
+4. 生成图片 → AI 原生绘图，存入 `images/v{n}/`
+5. 生成内容 → 按 `templates/content.md` 格式写入 `docs/content.md`
+6. 生成 PPTX → 运行 `node scripts/build-pptx.js --input <content.md> --output <output.pptx>`
+
+## content.md 格式（严格遵循）
+
+```markdown
+# {标题}
+
+---
+
+## P1: {页面标题}
+
+![{alt}](../images/v1/01-name.png)
+
+### 讲解词
+{讲解词内容}
+
+---
+```
+
+解析规则：
+- `---` 分隔每页
+- `## P{n}: {标题}` 标记页面
+- `![...](path)` 引用图片（相对路径）
+- `### 讲解词` 下方文本 → PPTX 备注
+
+## 风格库
+
+- 位置：`styles/`
+- 每个风格包含 `style.yaml`（描述）和 `sample.png`（样图）
+- 索引：`styles/styles.yaml`
+- 生图时读取风格描述+样图作为参考
+
+## PPT 项目结构
+
+```
+projects/{name}/
+├── README.md          # 用途、主逻辑、风格引用、状态
+├── docs/
+│   ├── outline.md     # 大纲
+│   └── content.md     # 完整内容
+├── images/
+│   ├── v1/            # 图片版本
+│   └── v2/
+└── output/
+    └── {name}.pptx    # 生成的 PPTX
+```
+
+## 关键命令
+
+```bash
+# 生成 PPTX
+node scripts/build-pptx.js --input <content.md> --output <output.pptx>
+
+# 测试解析器
+node scripts/build-pptx.js --test-parse
+```
