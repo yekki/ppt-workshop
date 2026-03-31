@@ -14,3 +14,9 @@ styles:
   - name: minimal
     path: styles/minimal/
     display_name: 极简黑白
+  - name: infographic-doodle
+    path: styles/infographic-doodle/
+    display_name: 手绘信息图（白板）
+  - name: infographic-refined
+    path: styles/infographic-refined/
+    display_name: 精炼手绘信息图

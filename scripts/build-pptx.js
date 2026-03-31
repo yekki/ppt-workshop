@@ -51,12 +51,19 @@ async function generatePptx(parsed, outputPath) {
         console.error(`错误：图片不存在 - ${slide.imagePath}（第 ${slide.pageNum} 页）`);
         process.exit(1);
       }
+      // 预读 base64 + 保留 path：避免部分客户端因 pptxgenjs 默认把「绝对路径」写入 cNvPr@descr 而导致图片无法显示
+      const bitmap = fs.readFileSync(slide.imagePath);
+      const ext = path.extname(slide.imagePath).toLowerCase().replace('.', '') || 'png';
+      const mime = ext === 'jpg' || ext === 'jpeg' ? 'image/jpeg' : `image/${ext === 'gif' ? 'gif' : 'png'}`;
+      const dataUri = `${mime};base64,${bitmap.toString('base64')}`;
       s.addImage({
         path: slide.imagePath,
+        data: dataUri,
         x: 0,
         y: 0,
         w: '100%',
         h: '100%',
+        altText: slide.pageTitle || `P${slide.pageNum}`,
       });
     }
 

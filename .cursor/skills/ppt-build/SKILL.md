@@ -55,6 +55,15 @@ node scripts/build-pptx.js \
 - 可以用 PowerPoint / Keynote / WPS 打开查看
 - 如需微调，修改 content.md 后重新运行 `/ppt-build`
 
+## 改稿后再导出（与迭代）
+
+- **输入唯一来源**：`projects/{project-name}/docs/content.md`（及其中引用的图片路径）。**不要**假设用户在 PowerPoint 里的改动会自动同步到 Markdown。
+- **常见迭代路径**：
+  1. 改结构 → 先 `outline.md`，再对齐 `content.md` 的页序与 `## P{n}:`。
+  2. 只改备注 → 只改 `content.md` 的 `### 讲解词` → 再执行本 Skill。
+  3. 改图 → `/ppt-image` 或替换 `images/` 文件 → 更新 `content.md` 内路径（若变化）→ 再执行本 Skill。
+- **预检查失败（缺图）**：列出缺失路径，建议用户补图或改 `content.md` 引用后再运行。
+
 ## 错误处理
 
 | 错误 | 处理方式 |

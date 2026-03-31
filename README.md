@@ -46,6 +46,18 @@ npm install
 /ppt-build
 ```
 
+### 8. 改稿与迭代（已生成 PPTX 之后）
+
+**真相来源**：`outline.md`、`content.md`、`images/` 下的素材；**不是** `.pptx`。在 PowerPoint 里改字/改图**不会**回写 Markdown，除非手工同步。
+
+| 你要改什么 | 先动哪里 | 再做什么 |
+|------------|----------|----------|
+| 页序、章节、每页讲什么 | `docs/outline.md` | 同步改 `docs/content.md`（`## P{n}:`、`---`、图片路径） |
+| 只改讲解词 / 备注 | `docs/content.md` 里 `### 讲解词` | 直接再跑 `/ppt-build` |
+| 某一页或几页的图 | `/ppt-image` 或替换 `images/v{n}/` 中文件 | 保证 `content.md` 里 `![](...)` 路径与文件名一致，再 `/ppt-build` |
+
+**推荐顺序**：结构 → `outline` → `content` → 图片对齐 → **`/ppt-build`**。每轮导出前确认 `content.md` 里引用的图片文件都存在（`build-pptx.js` 会校验）。
+
 ## Skill 清单
 
 | Skill | 作用 |
@@ -66,6 +78,8 @@ npm install
 | corporate | 蓝白主调、简洁图表风 | 商务汇报 |
 | creative | 大胆撞色、拼贴风格 | 创意提案 |
 | minimal | 极简黑白、高对比 | 通用演讲 |
+| infographic-doodle | 奶油白板、手绘信息图、友好简笔 | 教育、结构化叙事 |
+| infographic-refined | 同系更克制配色、成人简笔 | 内部汇报、工作坊 |
 
 ## 技术栈
 

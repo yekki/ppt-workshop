@@ -24,6 +24,11 @@ globs: ["**/*"]
 5. 生成内容 → 按 `templates/content.md` 格式写入 `docs/content.md`
 6. 生成 PPTX → 运行 `node scripts/build-pptx.js --input <content.md> --output <output.pptx>`
 
+## 改稿与迭代
+
+- **真相来源**：`outline.md`、`content.md`、`images/`；**不是**已导出的 `.pptx`。
+- 改结构先改大纲再改 `content.md`；只改备注可只改 `### 讲解词`；改图须对齐 `content.md` 路径后重新运行 build。
+
 ## content.md 格式（严格遵循）
 
 ```markdown
@@ -53,6 +58,10 @@ globs: ["**/*"]
 - 每个风格包含 `style.yaml`（描述）和 `sample.png`（样图）
 - 索引：`styles/styles.yaml`
 - 生图时读取风格描述+样图作为参考
+
+## 默认配图（信息图）
+
+- 全局默认手绘信息图气质与「先信息结构、后装饰」等约束见 **`ppt-infographic-image-style.mdc`**（与本规则一并加载）。
 
 ## PPT 项目结构
 

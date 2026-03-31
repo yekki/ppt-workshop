@@ -1,6 +1,37 @@
+# Dependencies
 node_modules/
-projects/*/output/*.pptx
-.DS_Store
 
-# Claude Code 本机权限等，不提交
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment (若后续引入密钥)
+.env
+.env.*
+!.env.example
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor (按需取消注释)
+# .idea/
+# *.swp
+# *.swo
+
+# 测试与覆盖率产物
+coverage/
+tests/fixtures/output/
+
+# PPT 用户项目：不纳入本仓库（outline/content/图片/output 等均本地维护）
+projects/*
+!projects/.gitkeep
+
+# Claude Code 本机权限与设置
 .claude/settings.local.json
+
+# OMC 等本地编排状态
+.omc/
+**/.omc/
